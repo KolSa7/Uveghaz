@@ -8,32 +8,70 @@ namespace Uveghaz
 {
 	internal class Cella
 	{
-		private int x;
-		private int y;
+		Pozicio pozicio;
 		private NovenyFaj novenyFaj;
 		private int egyedSzam;
-		private Szenzor szenzor;
-		private Riasztas riasztas;
-		private List<Szenzor> szenzorok=new List<Szenzor>;
-		private List<Riasztas> riasztasok=new List<Riasztas>;
+		private List<Szenzor> szenzorok;
+		private List<Riasztas> riasztasok;
 
-		public Cella(int x, int y, NovenyFaj novenyFaj, int egyedSzam, Szenzor szenzor = null, Riasztas riasztas = null)
+		public Cella(int x, int y)
 		{
-			this.X = x;
-			this.Y = y;
-			this.NovenyFaj = novenyFaj;
-			this.EgyedSzam = egyedSzam;
-			this.Szenzor = szenzor;
-			this.Riasztas = riasztas;
-			this.szenzorok.Add(this.Szenzor);
-			this.riasztasok.Add(this.Riasztas);
+
+			this.pozicio =new Pozicio(x,y);
+			this.novenyFaj = null;
+			this.egyedSzam = 0;
+			this.szenzorok = new List<Szenzor>();
+			this.riasztasok = new List<Riasztas>();
+
 		}
 
-		public int X { get => x; set => x = value; }
-		public int Y { get => y; set => y = value; }
-		public int EgyedSzam { get => egyedSzam; set => egyedSzam = value; }
+		internal Pozicio Pozicio { get => pozicio; set => pozicio = value; }
 		internal NovenyFaj NovenyFaj { get => novenyFaj; set => novenyFaj = value; }
-		internal Szenzor Szenzor { get => szenzor; set => szenzor = value; }
-		internal Riasztas Riasztas { get => riasztas; set => riasztas = value; }
+		public int EgyedSzam { get => egyedSzam; set => egyedSzam = value; }
+		public List<Szenzor> Szenzorok { get => szenzorok; set => szenzorok = value; }
+		internal List<Riasztas> Riasztasok { get => riasztasok; set => riasztasok = value; }
+
+
+		public bool Urese
+		{
+			get
+			{
+				return this.novenyFaj==null;
+			}
+		}
+		public bool Telepit(NovenyFaj noveny, int mennyiseg)
+		{
+			bool sikeres=false;
+			if (mennyiseg > 0 && Urese ) {
+				this.novenyFaj = noveny;
+				this.egyedSzam = mennyiseg;
+				Console.WriteLine($"{novenyFaj.Nev} telepítése sikeres.");
+				sikeres = true;
+			}
+			else if(mennyiseg>0&&noveny.Equals(this.novenyFaj))
+			{
+				Noveles(mennyiseg);
+			}
+			return sikeres;
+		}
+		public void Noveles(int egyedSzam)
+		{
+			this.egyedSzam += egyedSzam;
+		}
+		public void Csokkentes(int egyedSzam)
+		{
+			this.egyedSzam -= egyedSzam;
+			if (this.egyedSzam < 0)
+			{
+				this.egyedSzam = 0;
+				this.novenyFaj = null;
+			}
+		}
+		public void Urit()
+		{
+			this.egyedSzam = 0;
+			this.novenyFaj = null;
+		}
+
 	}
 }

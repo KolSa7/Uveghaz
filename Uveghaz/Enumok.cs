@@ -12,5 +12,10 @@ namespace Uveghaz
 		Technikus,
 		Admin
 	}
-
+	public enum Szenzor
+	{
+		Nedvesség,
+		Hőmérséklet,
+		Fényerő
+	}
 }

@@ -37,5 +37,14 @@ namespace Uveghaz
 		{
 			return $"Név:{this.nev}, Nedvesség:{this.nedvessegtartalom}, Egészségszint:{this.egeszsegSzint}, Ideális egyedszám:{this.optialisSuruseg}";
 		}
+		public override bool Equals(object obj)
+		{
+			obj = obj as NovenyFaj;
+			if (this.nev==((NovenyFaj)(obj)).nev)
+			{
+				return true;
+			}
+			return false;
+		}
 	}
 }
