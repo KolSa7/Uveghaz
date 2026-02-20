@@ -8,13 +8,13 @@ namespace Uveghaz
 {
 	internal class NovenyFaj
 	{
-		private int azonosito;
-		private string nev;
-		private int idealTalajnedvesseg;
-		private int idealHomerseklet;
-		private int minSuruseg;
-		private int optimalisSuruseg;
-		private int maxSuruseg;
+		int azonosito;
+		string nev;
+		int idealTalajnedvesseg;
+		int idealHomerseklet;
+		int minSuruseg;
+		int optimalisSuruseg;
+		int maxSuruseg;
 
 		public NovenyFaj(int azonosito, string nev, int idealTalajnedvesseg, int idealHomerseklet, int minSuruseg, int optimalisSuruseg, int maxSuruseg)
 		{

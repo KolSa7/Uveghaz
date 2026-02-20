@@ -10,25 +10,24 @@ namespace Uveghaz
 
 	internal class Kezelo
 	{
-		public enum SzerepkorEnum
-		{
-			Kertesz, 
-			Technikus, 
-			Admin
-		}
-		private string nev;
-		private int azonosito;
-		private SzerepkorEnum Szerepkor;
+		string nev;
+		int azonosito;
+		Szerepkor szerepkor;
 
-		public Kezelo(string nev, int azonosito, SzerepkorEnum szerepkor = default)
+		public Kezelo(string nev, int azonosito, Szerepkor szerepkor)
 		{
 			this.Nev = nev;
 			this.Azonosito = azonosito;
-			Szerepkor1 = szerepkor;
+			this.Szerepkor = szerepkor;
 		}
 
 		public string Nev { get => nev; set => nev = value; }
 		public int Azonosito { get => azonosito; set => azonosito = value; }
-		internal SzerepkorEnum Szerepkor1 { get => Szerepkor; set => Szerepkor = value; }
+		public Szerepkor Szerepkor { get => szerepkor; set => szerepkor = value; }
+
+		public override string ToString()
+		{
+			return $"{Nev}, {azonosito}, {Szerepkor}";
+		}
 	}
 }
