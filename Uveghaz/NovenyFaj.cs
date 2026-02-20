@@ -8,31 +8,34 @@ namespace Uveghaz
 {
 	internal class NovenyFaj
 	{
-		int azonosito;
 		string nev;
-		int idealTalajnedvesseg;
-		int idealHomerseklet;
-		int minSuruseg;
-		int optimalisSuruseg;
-		int maxSuruseg;
+		int nedvessegtartalom;
+		int egeszsegSzint;
+		int optialisSuruseg;
 
-		public NovenyFaj(int azonosito, string nev, int idealTalajnedvesseg, int idealHomerseklet, int minSuruseg, int optimalisSuruseg, int maxSuruseg)
+		public NovenyFaj(string nev, int optialisSuruseg)
 		{
-			this.Azonosito = azonosito;
-			this.Nev = nev;
-			this.IdealTalajnedvesseg = idealTalajnedvesseg;
-			this.IdealHomerseklet = idealHomerseklet;
-			this.MinSuruseg = minSuruseg;
-			this.OptimalisSuruseg = optimalisSuruseg;
-			this.MaxSuruseg = maxSuruseg;
+			this.nev = nev;
+			this.optialisSuruseg = optialisSuruseg;
+			this.nedvessegtartalom = 100;
+			this.egeszsegSzint = 100;
+
 		}
 
-		public int Azonosito { get => azonosito; set => azonosito = value; }
 		public string Nev { get => nev; set => nev = value; }
-		public int IdealTalajnedvesseg { get => idealTalajnedvesseg; set => idealTalajnedvesseg = value; }
-		public int IdealHomerseklet { get => idealHomerseklet; set => idealHomerseklet = value; }
-		public int MinSuruseg { get => minSuruseg; set => minSuruseg = value; }
-		public int OptimalisSuruseg { get => optimalisSuruseg; set => optimalisSuruseg = value; }
-		public int MaxSuruseg { get => maxSuruseg; set => maxSuruseg = value; }
+		public int Nedvessegtartalom { get => nedvessegtartalom; set => nedvessegtartalom = value; }
+		public int EgeszsegSzint { get => egeszsegSzint; set => egeszsegSzint = value; }
+		public int OptialisSuruseg { get => optialisSuruseg; set => optialisSuruseg = value; }
+		public string Azonosto
+		{
+			get
+			{
+				return this.Nev.Substring(0, 3);
+			}
+		}
+		public override string ToString()
+		{
+			return $"Név:{this.nev}, Nedvesség:{this.nedvessegtartalom}, Egészségszint:{this.egeszsegSzint}, Ideális egyedszám:{this.optialisSuruseg}";
+		}
 	}
 }
