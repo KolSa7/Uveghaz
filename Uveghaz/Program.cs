@@ -40,6 +40,10 @@ namespace Uveghaz
 			adattar.ujNoveny(noveny15);
 			adattar.ujNoveny(noveny16);
 			adattar.novenyLista();
+			adattar.racs.matrixKiir();
+			adattar.Ultetes();
+			adattar.racs.matrixKiir();
+
 		}
     }
 }

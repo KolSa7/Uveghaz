@@ -11,10 +11,10 @@ namespace Uveghaz
 	internal class Kezelo
 	{
 		string nev;
-		int azonosito;
+		string azonosito;
 		Szerepkor szerepkor;
 
-		public Kezelo(string nev, int azonosito, Szerepkor szerepkor)
+		public Kezelo(string nev, string azonosito, Szerepkor szerepkor)
 		{
 			this.Nev = nev;
 			this.Azonosito = azonosito;
@@ -22,7 +22,7 @@ namespace Uveghaz
 		}
 
 		public string Nev { get => nev; set => nev = value; }
-		public int Azonosito { get => azonosito; set => azonosito = value; }
+		public string Azonosito { get => azonosito; set => azonosito = value; }
 		public Szerepkor Szerepkor { get => szerepkor; set => szerepkor = value; }
 
 		public override string ToString()

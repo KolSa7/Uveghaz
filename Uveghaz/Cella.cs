@@ -72,6 +72,13 @@ namespace Uveghaz
 			this.egyedSzam = 0;
 			this.novenyFaj = null;
 		}
-
+		public override string ToString()
+		{
+			if (this.Urese)
+			{
+				return $"| {"Üres",8} |";
+			}
+			return $"| {this.novenyFaj.Azonosto,3} {this.egyedSzam,2}db |";
+		}
 	}
 }
